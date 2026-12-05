@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="App Web Útil — organizador pessoal em português. Tarefas, prazos e notas rápidas, tudo salvo no seu navegador.">
+  <title>App Web Útil — Organizador pessoal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-texto">
+      <h1>App Web Útil</h1>
+      <p>Seu organizador pessoal — simples, rápido e sem cadastro.</p>
+    </div>
+    <div class="progresso" aria-label="Progresso de hoje">
+      <svg class="anel" width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="Progresso do dia">
+        <circle class="anel-fundo" cx="42" cy="42" r="36"></circle>
+        <circle class="anel-valor" id="anelValor" cx="42" cy="42" r="36"></circle>
+      </svg>
+      <div class="progresso-texto">
+        <strong id="progressoPercentual">0%</strong>
+        <span id="progressoDetalhe">0 de 0 de hoje</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="abas" aria-label="Seções">
+      <button type="button" class="aba ativa" data-aba="tarefas" aria-current="page">Tarefas</button>
+      <button type="button" class="aba" data-aba="notas">Notas rápidas <span class="contador" id="contadorNotas">0</span></button>
+    </nav>
+
+    <!-- ============ TAREFAS ============ -->
+    <section id="secaoTarefas" class="secao">
+      <form id="formTarefa" class="card formulario">
+        <h2>Nova tarefa</h2>
+
+        <label>
+          Título *
+          <input type="text" id="titulo" placeholder="Ex.: Comprar leite" required maxlength="120" autocomplete="off">
+        </label>
+
+        <div class="linha">
+          <label>
+            Prazo
+            <select id="prazoTipo">
+              <option value="hoje">Hoje</option>
+              <option value="amanha">Amanhã</option>
+              <option value="data">Escolher data</option>
+              <option value="sem-prazo">Sem prazo</option>
+            </select>
+          </label>
+
+          <label id="campoData" class="oculto">
+            Data
+            <input type="date" id="prazoData">
+          </label>
+        </div>
+
+        <div class="linha">
+          <label>
+            Categoria
+            <select id="categoria">
+              <option value="Pessoal">Pessoal</option>
+              <option value="Trabalho">Trabalho</option>
+              <option value="Estudos">Estudos</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Casa">Casa</option>
+              <option value="Financeiro">Financeiro</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </label>
+
+          <label>
+            Prioridade
+            <select id="prioridade">
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+              <option value="Alta">Alta</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Detalhes
+          <textarea id="detalhes" rows="2" placeholder="Observações, links ou passos (opcional)" maxlength="500"></textarea>
+        </label>
+
+        <button type="submit" class="botao botao-primario">Adicionar tarefa</button>
+      </form>
+
+      <div class="card filtros">
+        <label class="busca">
+          <span class="sr-only">Buscar tarefas</span>
+          <input type="search" id="busca" placeholder="Buscar por título ou detalhes…" autocomplete="off">
+        </label>
+        <div class="filtros-linha">
+          <label>
+            Categoria
+            <select id="filtroCategoria">
+              <option value="">Todas</option>
+              <option value="Pessoal">Pessoal</option>
+              <option value="Trabalho">Trabalho</option>
+              <option value="Estudos">Estudos</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Casa">Casa</option>
+              <option value="Financeiro">Financeiro</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </label>
+          <label>
+            Prioridade
+            <select id="filtroPrioridade">
+              <option value="">Todas</option>
+              <option value="Baixa">Baixa</option>
+              <option value="Média">Média</option>
+              <option value="Alta">Alta</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="filtroStatus">
+              <option value="">Todas</option>
+              <option value="pendente">Pendentes</option>
+              <option value="concluida">Concluídas</option>
+            </select>
+          </label>
+        </div>
+        <p class="resumo" id="resumoTarefas"></p>
+      </div>
+
+      <div id="gruposTarefas"></div>
+
+      <p class="vazio" id="mensagemVazia" hidden>
+        Nenhuma tarefa por aqui ainda. Adicione a primeira acima 👆
+      </p>
+      <p class="vazio" id="mensagemSemResultado" hidden>
+        Nenhuma tarefa corresponde à busca ou aos filtros.
+      </p>
+    </section>
+
+    <!-- ============ NOTAS ============ -->
+    <section id="secaoNotas" class="secao" hidden>
+      <form id="formNota" class="card formulario">
+        <h2>Nova nota</h2>
+        <label>
+          Nota *
+          <textarea id="textoNota" rows="3" placeholder="Escreva uma ideia, um lembrete ou qualquer coisa…" required maxlength="1000"></textarea>
+        </label>
+        <button type="submit" class="botao botao-primario">Salvar nota</button>
+      </form>
+
+      <ul class="lista-notas" id="listaNotas"></ul>
+      <p class="vazio" id="mensagemNotasVazias">Nenhuma nota ainda. Escreva a primeira acima.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>App Web Útil — seus dados ficam salvos apenas no seu navegador (localStorage). Nada é enviado para nenhum servidor.</p>
+    <p><a href="README.md">Ver README</a> · Licença MIT</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

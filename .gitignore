@@ -1,0 +1,17 @@
+# Dependências e arquivos gerados
+node_modules/
+dist/
+build/
+*.log
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Arquivos de ambiente (não usados neste projeto, mas bom manter fora do Git)
+.env
+.env.*
